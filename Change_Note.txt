@@ -1,0 +1,99 @@
+-----------------------------------------------------------------------------------------
+Revision: iRTU6000++v1.0.0.18 , Date :15/04/2025
+-----------------------------------------------------------------------------------------
+Following changes are done in iRTU6000 firmware with respect to iRTU6000++v1.0.0.18 release,
+
+🔹 RTC Synchronization Support
+Feature Added: Automatic Real-Time Clock (RTC) synchronization with SCADA.
+
+Functionality:
+When an RTC drift is detected, the SCADA system automatically sends an RTC sync command to the iRTU6000.
+The device will then update its internal RTC to match the SCADA time.
+
+Configurable Drift Threshold:
+The minimum RTC drift required to trigger synchronization is configurable from the SCADA end.
+For example, if the drift exceeds 1 minute, an automatic RTC sync is performed.
+This drift threshold (e.g., 1 minute) can be changed using Prakash Sir’s service interface.
+
+-----------------------------------------------------------------------------------------
+Revision: iRTU6000++v1.0.0.17 , Date :12/02/2025
+-----------------------------------------------------------------------------------------
+Following changes are done in iRTU6000 firmware with respect to iRTU6000++v1.0.0.17  for **IGNP WRD RAJASTHAN IoT** project release,
+
+Add new features
+
+1)AI Value Storage on Change Event
+
+AI values from address 661 to 759 (50 registers) are now saved in flash in 5 seconds when a value change event is received from WEBSCANET or HMI.
+Previously, values were saved every 5 minutes.
+
+2)AI values can be accessed from the PCBPLC log function.
+
+3)Data Retention on Restart
+The last stored values of addresses 661 to 759 are retained after a restart.
+
+Note:
+Avoid using these registers for continuous updates, as saving every 5 seconds could cause issues with frequent flash writes.
+
+
+-----------------------------------------------------------------------------------------
+Revision: iRTU6000++v1.0.0.16 , Date :07/01/2025
+-----------------------------------------------------------------------------------------
+Following changes are done in iRTU6000 firmware with respect to iRTU6000++v1.0.0.16  for JWIL project release,
+
+Add new features
+
+Write AI values from the SCADA server via MQTT
+We can check the AI value on Modbus from 661 to 759(50 AI value)
+
+-----------------------------------------------------------------------------------------
+Revision: iRTU6000++v1.0.0.15 , Date : 
+-----------------------------------------------------------------------------------------
+Following changes are done in iRTU6000 firmware with respect to iRTU6000++v1.0.0.15 release,
+
+
+-----------------------------------------------------------------------------------------
+Revision: iRTU6000++v1.0.0.14 , Date : 08/01/2023
+-----------------------------------------------------------------------------------------
+Following changes are done in iRTU6000 firmware with respect to iRTU6000++v1.0.0.14 release,
+
+Features:
+- In schedule - modify the condition of Start and end time for the stop time to include both the hour and minute checks. 
+- Means schedule work between iclude Start time and Stop time Ex. start time 18.20 and stop time 20.50 then schedule start at 18.20 and stop 20.51.
+
+-----------------------------------------------------------------------------------------
+Revision: iRTU6000++v1.0.0.13 , Date : 16/09/2023
+-----------------------------------------------------------------------------------------
+Following changes are done in iRTU6000 firmware with respect to iRTU6000++v1.0.0.13 release,
+
+Features:
+11/09/2023
+- scada command for Astro offset value and also add new modbus Address
+- scada command for reboot the device and also add new Modbus address
+- Device reboot option for day/night if MQTT connection is not proper or disconnected upto 6 hours
+- add feature for reboot the device if any task hang so save all paramater to the EPROM after reboot.
+- Time zone change string and not use 
+- Add general parameter to save 
+	- EPROM_General.Cust_Detail.Timezone_sign
+	- EPROM_General.Cust_Detail.Timezone_hours
+	- EPROM_General.Cust_Detail.Timezone_minutes
+	- EPROM_General.Mo_Comm.MQTT_Conn.MQTT_Comm_Mode
+	- EPROM_General.Cust_Detail.reboot_day_night
+	
+- Add new parameter in config application Timezone, Reboot button, MQTT comm mode.
+
+29/08/2023
+- Ethernet MAC change generate method
+- Add Time Zone in new Modbus Address(configuaration Maps)
+
+18/08/2023
+- Successfully connect to the server if server down then check upto 120 sec after disconnect MQTT and retry to connect and change status of Ethernet MQTT.
+- Astro mode
+
+14/08/2023
+- Ethernet MQTT subribe and publish data successfully and If internet down then disconnect when up then connect automatically to the broker and send/ received start.
+- add mode - astro, photocell
+- get astro time from the Latt/long and Timezone.
+
+11/08/2023
+- In this code Ethernet MQTT work complete and send "test" to the public topic and also received same subribe topic successfully
