@@ -697,6 +697,31 @@ void ExtFlash_Read_EPROM_Modbus_Quary_Detail(unsigned char makeDefault)
 			EPROM_Modbus_Quary_Detail.Mod_Quary[i].mNoOfRegister = 0;
 			memset(EPROM_Modbus_Quary_Detail.Mod_Quary[i].forFutureUse,0,sizeof(EPROM_Modbus_Quary_Detail.Mod_Quary[i].forFutureUse));
 		}
+
+		     
+        // ADD YOUR DOUBLE FLOAT QUERY HERE - Example for Doppler sensor Flow Totalizer
+        // Query 0: Read Flow Totalizer (64-bit Double Float) from Doppler sensor
+        EPROM_Modbus_Quary_Detail.Mod_Quary[0].Mod_Quary_ID = 1;
+        EPROM_Modbus_Quary_Detail.Mod_Quary[0].mFunctionCode = 3;           // Function Code 03 (Read Holding Registers)
+        EPROM_Modbus_Quary_Detail.Mod_Quary[0].mDataType = DOUBLEFLOAT_TYPE; // 64-bit double
+        EPROM_Modbus_Quary_Detail.Mod_Quary[0].mPortSelection = 3;          // RS485_1 (adjust based on your connection)
+        EPROM_Modbus_Quary_Detail.Mod_Quary[0].mSlaveId = 1;                // Doppler sensor slave ID (check sensor manual)
+        EPROM_Modbus_Quary_Detail.Mod_Quary[0].mRegStartAddr = 100;         // Register address for Flow Totalizer (check sensor manual)
+        EPROM_Modbus_Quary_Detail.Mod_Quary[0].mNoOfRegister = 4;           // 4 registers for 64-bit double
+        
+        // Query 1: Read Flow Value (32-bit Float) - your existing working query
+        EPROM_Modbus_Quary_Detail.Mod_Quary[1].Mod_Quary_ID = 2;
+        EPROM_Modbus_Quary_Detail.Mod_Quary[1].mFunctionCode = 3;
+        EPROM_Modbus_Quary_Detail.Mod_Quary[1].mDataType = FLOAT_TYPE;      // 32-bit float
+        EPROM_Modbus_Quary_Detail.Mod_Quary[1].mPortSelection = 3;          // Same port as above
+        EPROM_Modbus_Quary_Detail.Mod_Quary[1].mSlaveId = 1;
+        EPROM_Modbus_Quary_Detail.Mod_Quary[1].mRegStartAddr = 50;          // Register address for Flow (check sensor manual)
+        EPROM_Modbus_Quary_Detail.Mod_Quary[1].mNoOfRegister = 2;           // 2 registers for 32-bit float
+        
+        // Update total queries
+        EPROM_Modbus_Quary_Detail.TotalQuery = 2;  // Adjust based on actual queries
+        EPROM_Modbus_Quary_Detail.TotalPara = 2;   // Flow + Totalizer
+        
 		//if(xSemaphoreTake(sendExternalFlashSemaphore, 500) == pdTRUE )
 		{
 			ExtFlash_update_EPROM_Modbus_Quary_Detail();

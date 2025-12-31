@@ -77,6 +77,7 @@
 extern float gFinalAnaValF[MODMAX_PARA];
 extern char dig_bit_array1[MAX_DI];
 extern char dig_bit_array[MAX_DI];
+extern double gFinalDoubleAnaValDbl[MAX_DOUBLE_PARAMETERS];
 
 extern short int seqStartNode,emrStartNode,intStartNode;
 extern short int seqStep,emrStep,intStep;

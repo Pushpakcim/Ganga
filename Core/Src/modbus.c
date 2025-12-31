@@ -17,6 +17,8 @@
 #include "lwip/err.h"
 #include "lwip/api.h"
 #include "pcbplccomm.h"
+#include "define.h"
+#include "pcbplc.h"  
 
 /**************************************************************************//**
  * Variable
@@ -28,6 +30,9 @@ uint16_t gTotalNumberOfReadDataUsingAllQuery;
 modbus_t telegram[MODBUS_MASTER_MAX_TOTAL_QUERY];
 modbusHandler_t ModbusH[5]; // [0 : COM_RS485_1] [1 : COM_RS485_2] 	[2 : COM_RS232_1]  [3 : COM_RS232_2]  [4 : COM_MODBUSTCP_1]
 uint16_t ModbusDATA[100]={11,22,33,44,55,66,77,88};
+// double gFinalDoubleAnaValDbl[200]; // Match the above declaration
+double gFinalDoubleAnaValDbl[MAX_DOUBLE_PARAMETERS];
+
 
 const unsigned char fctsupported[] =
 {
@@ -1505,6 +1510,31 @@ void get_FC3(modbusHandler_t *modH,modbus_t *telegram)
     				LocalFloat = D1.fl;
     				j += 4;
     			}
+    			else if(telegram->uDataType == DOUBLEFLOAT_TYPE) // Double Float - 64 bit
+    			{
+    			    union_Datatypes D1;
+    			    // Safety: Make sure we don't exceed RX buffer
+    			    if ((j + 8) > (modH->u8RxBuffer[2] + 3)) break;
+
+    			    // Copy 8 bytes from Modbus Rx buffer to D1 (adjust endian if needed!)
+    			    for (int b = 0; b < 8; b++)
+    			        D1.dbl_ch[b] = modH->u8RxBuffer[j + b];
+
+
+						// // Reverse byte order for Little Endian MCU reading Big Endian Modbus
+						// for (int b = 0; b < 8; b++)
+						// 	D1.dbl_ch[7-b] = modH->u8RxBuffer[j + b];// Reverse byte order for Little Endian MCU reading Big Endian Modbus
+						// for (int b = 0; b < 8; b++)
+						// 	D1.dbl_ch[7-b] = modH->u8RxBuffer[j + b];
+
+    			    double totalizerValue = D1.dbl;
+    			    // Store to your application buffer. If you have a float-only buffer:
+    			    // gFinalAnaValF[telegram->u16addressRegisterMap + i] = (float)totalizerValue; // Precision loss!
+    			    // Preferably, add a double buffer for strict accuracy.
+    			    gFinalDoubleAnaValDbl[telegram->u16addressRegisterMap + i] = totalizerValue;
+
+    			    j += 8; // Advance by 8 bytes (4 registers)
+    			}
     			else if(telegram->uDataType==SWFLOAT_TYPE)					//Swapped Float - Flow Computer
     			{
     				D1.ch[3] =  modH->u8RxBuffer[j+0];
@@ -1765,7 +1795,7 @@ void BuildModbusMasterQueryTelegrams()
 				telegram[QueryNo].uDataType == INTEGER_TYPE || telegram[QueryNo].uDataType == SIGNED32_TYPE ||
 				telegram[QueryNo].uDataType == FLOAT_TYPE || telegram[QueryNo].uDataType == SWFLOAT_TYPE ||
 				telegram[QueryNo].uDataType == UNSIGNED32_TYPE || telegram[QueryNo].uDataType == SIGNED16_TYPE ||
-				telegram[QueryNo].uDataType == CHAR_STRING_TYPE))
+				telegram[QueryNo].uDataType == CHAR_STRING_TYPE || telegram[QueryNo].uDataType == DOUBLEFLOAT_TYPE))
 		{
 			telegram[QueryNo].u8Validation = telegram[QueryNo].u8Validation|MODBUS_QUERY_VALIDATION_DATA_TYPE_NOT_VALID;
 
@@ -1785,6 +1815,19 @@ void BuildModbusMasterQueryTelegrams()
 			{
 				telegram[QueryNo].u8Validation = telegram[QueryNo].u8Validation;
 				telegram[QueryNo].u8noOfData = ((telegram[QueryNo].u16CoilsNo+1)/2);
+			}
+		}
+		else if(telegram[QueryNo].uDataType == DOUBLEFLOAT_TYPE)  // ADD THIS BLOCK
+		{
+			// Double float uses 4 registers (8 bytes)
+			if((telegram[QueryNo].u16CoilsNo)%4 == 0)
+			{
+				telegram[QueryNo].u8noOfData = (telegram[QueryNo].u16CoilsNo)/4;
+			}
+			else
+			{
+				telegram[QueryNo].u8Validation = telegram[QueryNo].u8Validation;
+				telegram[QueryNo].u8noOfData = ((telegram[QueryNo].u16CoilsNo+3)/4);  // Round up to nearest 4
 			}
 		}
 		else

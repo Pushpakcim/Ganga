@@ -97,3 +97,10 @@ Features:
 
 11/08/2023
 - In this code Ethernet MQTT work complete and send "test" to the public topic and also received same subribe topic successfully
+
+in ver 1.0.0.22 
+sd card support for storing history data is add and also the rs232 one port is replaced with usb B type for data retriavl 
+
+in ver 1.0.0.28 
+support for double float is added 
+

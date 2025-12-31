@@ -59,7 +59,7 @@
 #define MAX_PHYSICAL_DO			8
 #define MAX_PHYSICAL_DI			16
 #define MAX_PHYSICAL_AI			6
-
+#define MAX_DOUBLE_PARAMETERS 50 
 
 typedef enum
 {

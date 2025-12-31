@@ -36,16 +36,41 @@
 /**************************************************************************//**
  * TYPE Def
  *****************************************************************************/
-typedef union
-{
-	unsigned char ch[4];
-	signed char s_ch[4];
-	unsigned short sh;
-	unsigned int uint;
-	float fl;
-	int int_32;
-	short sh_16;
-} union_Datatypes ;
+//typedef union
+//{
+//	unsigned char ch[4];
+//	signed char s_ch[4];
+//	unsigned short sh;
+//	unsigned int uint;
+//	float fl;
+//	int int_32;
+//	short sh_16;
+//} union_Datatypes ;
+
+// typedef union {
+//     float fl;
+//     uint32_t uint;
+//     int32_t int_32;
+//     short sh;
+//     int16_t sh_16;
+//     unsigned char ch[4];
+//     char s_ch[4];
+//     double dbl;
+//     unsigned char dbl_ch[8]; // For double conversion, accessed byte by byte
+// } union_Datatypes;
+
+typedef union {
+    float fl;
+    unsigned int uint;
+    int int_32;
+    short sh;
+    short sh_16;
+    unsigned char ch[4];
+    unsigned char s_ch[4];
+    // ADD THESE TWO LINES IF MISSING:
+    double dbl;             
+    unsigned char dbl_ch[8]; 
+} union_Datatypes;
 
 typedef union {
 	uint8_t  u8[4];

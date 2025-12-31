@@ -13,7 +13,7 @@
  *****************************************************************************/
 
 #define DEFAULT_HW_VERSION					"x.x.x"
-#define DEFAULT_FV_VERSION					"1.0.0.22"  //change this version for Ganga river project
+#define DEFAULT_FV_VERSION					"1.0.0.28"  //change this version for Ganga river project
 #define DEFAULT_PLC_VERSION					"x.x.x"
 #define DEFAULT_REC_VERSION					"x.x.x"
 #define DEFAULT_LOGRATE						1

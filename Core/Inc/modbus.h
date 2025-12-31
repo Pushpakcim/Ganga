@@ -64,6 +64,8 @@
 #define SIGNED16_TYPE			9
 #define CHAR_STRING_TYPE		10
 #define UNSIGN_CHAR_STRING_TYPE 11
+#define DOUBLEFLOAT_TYPE        12
+// #define MAX_DOUBLE_PARAMETERS 200  // Increase as needed
 
 //#define DIGITAL_TYPE	0
 //#define UNSIGNED1_TYPE	1 ///
@@ -201,6 +203,7 @@ extern uint16_t gTotalNumberOfReadDataUsingAllQuery;
 extern modbus_t telegram[];
 extern modbusHandler_t ModbusH[]; // [0 : COM_RS485_1] [1 : COM_RS485_2] 	[2 : COM_RS232_1]  [3 : COM_RS232_2]  [4 : COM_MODBUSTCP_1]
 extern uint16_t ModbusDATA[100];
+// extern double gFinalDoubleAnaValDbl[200];
 
 /**************************************************************************//**
  * Function Proto type
